@@ -1,0 +1,17 @@
+# Local playback state and user data
+/control.json
+/now_playing.json
+/history*.json
+/favorites*.json
+/recent*.json
+/localStorage/
+*.log
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

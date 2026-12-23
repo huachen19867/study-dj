@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+ <linearGradient id="sky" x2=".7" y2="1"><stop stop-color="#12173c"/><stop offset=".67" stop-color="#524d98"/><stop offset="1" stop-color="#c694cc"/></linearGradient>
+ <radialGradient id="planet" cx=".65" cy=".9" r=".86"><stop stop-color="#212561"/><stop offset=".82" stop-color="#4580ba"/><stop offset=".96" stop-color="#6ed1e5"/><stop offset="1" stop-color="#ffefdc"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h120v120H0z"/>
+<path fill="#fff9de" d="m20 16 1 6 6 1-6 1-1 6-1-6-6-1 6-1zm83 24 1 4 4 1-4 1-1 4-1-4-4-1 4-1zM33 51h2v2h-2zM48 13h2v2h-2zM14 65h2v2h-2zM71 18h2v2h-2zM77 63h2v2h-2z"/>
+<circle cx="93" cy="20" r="10" fill="#ffd8c5"/>
+<circle cx="97" cy="177" r="108" fill="url(#planet)"/>
+<path fill="#cce7ed" opacity=".66" d="M39 95q21-20 53-21l-12 6 17 1-18 4-6 8-12 4-9-6zm35 10 19-7 24-2-13 8-17 4-8 11z"/>
+<g transform="translate(56 43) rotate(-31)">
+ <path fill="#8eabeb" stroke="#ede6fb" stroke-width="2" d="M-35-9h21V9h-21zm49 0h21V9H14z"/>
+ <path stroke="#fff3db" d="M-28-9V9m7-18V9M21-9V9m7-18V9M-35 0h70"/>
+ <rect x="-10" y="-14" width="20" height="25" rx="4" fill="#ffbf91"/>
+ <path fill="#fff5e8" d="M-9-13H4v23H-9zm-3 27h24Q0 27-12 14"/>
+ <path stroke="white" d="M0 13v13M0-14v-7"/>
+</g></svg>

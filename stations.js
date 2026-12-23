@@ -1,0 +1,22 @@
+window.STATIONS = [
+  {"id": "lofi", "name": "Fluid", "url": "https://ice2.somafm.com/fluid-128-mp3", "soma": "fluid", "genre": "低保真节拍", "tile": 3, "site": "https://somafm.com/fluid/songhistory.html", "category": "外"},
+  {"id": "jazz", "name": "Swiss Jazz", "url": "https://stream.srg-ssr.ch/m/rsj/mp3_128", "genre": "轻摇摆爵士", "tile": 4, "site": "https://www.radioswissjazz.ch/", "interval": 16384, "category": "外"},
+  {"id": "chillsynth", "name": "Chillsynth", "url": "https://stream.nightride.fm/chillsynth.mp3", "genre": "梦幻合成器", "tile": 13, "site": "https://nightride.fm/", "direct": true, "interval": 16000, "category": "外"},
+  {"id": "classical", "name": "Swiss Classic", "url": "https://stream.srg-ssr.ch/m/rsc_de/mp3_128", "genre": "古典与钢琴", "tile": 5, "site": "https://www.radioswissclassic.ch/", "interval": 16384, "category": "外"},
+  {"id": "folk", "name": "Folk Forward", "url": "https://ice2.somafm.com/folkfwd-128-mp3", "soma": "folkfwd", "genre": "原声民谣", "tile": 7, "site": "https://somafm.com/folkfwd/songhistory.html", "category": "外"},
+  {"id": "lounge", "name": "Secret Agent", "url": "https://ice4.somafm.com/secretagent-128-mp3", "soma": "secretagent", "genre": "复古弛放", "tile": 8, "site": "https://somafm.com/secretagent/songhistory.html", "category": "外"},
+  {"id": "synthwave", "name": "Nightride FM", "url": "https://stream.nightride.fm/nightride.mp3", "genre": "霓虹电子", "tile": 6, "site": "https://nightride.fm/", "direct": true, "interval": 16000, "category": "外"},
+  {"id": "ambient", "name": "Drone Zone", "url": "https://ice2.somafm.com/dronezone-128-mp3", "soma": "dronezone", "genre": "深空氛围", "tile": 9, "site": "https://somafm.com/dronezone/songhistory.html", "category": "外"},
+  {"id": "jpop", "name": "LISTEN.moe", "genre": "日系流行", "tile": 0, "url": "https://listen.moe/stream", "backup": "https://listen.moe/fallback", "site": "https://listen.moe/", "category": "外"},
+  {"id": "rpg", "name": "RPGamers", "genre": "游戏原声", "tile": 1, "url": "https://listen.rpgamers.net/rpgn", "site": "https://www.rpgamers.net/radio/history", "interval": 8192, "category": "外"},
+  {"id": "cinema", "name": "CINEMIX", "genre": "电影配乐", "tile": 2, "url": "https://kathy.torontocast.com:1825/stream", "site": "https://www.cinemix.us/", "direct": true, "interval": 16000, "category": "外"},
+  {"id": "mellow", "name": "Mellow Mix", "genre": "舒缓流行", "tile": 10, "url": "https://stream.radioparadise.com/mellow-128", "site": "https://radioparadise.com/", "interval": 16000, "category": "外"},
+  {"id": "monde", "name": "FIP Monde", "genre": "世界音乐", "tile": 11, "url": "https://icecast.radiofrance.fr/fipworld-midfi.mp3", "site": "https://www.radiofrance.fr/fip/radio-monde", "fip": 69, "category": "外"},
+  {"id": "groove", "name": "FIP Groove", "genre": "灵魂与放克", "tile": 12, "url": "https://icecast.radiofrance.fr/fipgroove-midfi.mp3", "site": "https://www.radiofrance.fr/fip/radio-groove", "fip": 66, "category": "外"},
+  {"id": "soundtrack", "name": "Soundtrack", "genre": "影视金曲", "tile": 14, "url": "https://stream.laut.fm/soundtrack", "site": "https://laut.fm/soundtrack", "category": "外"},
+  {"id": "guofeng", "name": "中国风的歌曲", "genre": "古风人声", "tile": 15, "url": "https://stream.zeno.fm/ftaareifzcyvv", "site": "https://zeno.fm/radio/zhong-guo-feng-de-ge-qu/", "interval": 16000, "zeno": "ftaareifzcyvv", "category": "中"},
+  {"id": "tianlai", "name": "天籁之音", "genre": "国风音乐", "tile": 16, "url": "https://play-radio-stream3.hndt.com/now/UzPxbRaT/chunklist.m3u8", "site": "https://www.hndt.com/", "hls": true, "category": "中"},
+  {"id": "missioncontrol", "name": "Mission Control", "genre": "太空氛围乐", "tile": 17, "url": "https://ice2.somafm.com/missioncontrol-128-mp3", "soma": "missioncontrol", "site": "https://somafm.com/missioncontrol/", "category": "外"},
+  {"id": "illstreet", "name": "Illinois Street Lounge", "genre": "复古休闲爵士", "tile": 18, "url": "https://ice2.somafm.com/illstreet-128-mp3", "soma": "illstreet", "site": "https://somafm.com/illstreet/", "category": "外"},
+  {"id": "citypoppers", "name": "City Poppers", "genre": "日系都市流行", "tile": 19, "url": "https://stream.zeno.fm/ricmeoweux2uv", "site": "https://zeno.fm/radio/citypoppers/", "interval": 16000, "zeno": "ricmeoweux2uv", "category": "外"}
+];
