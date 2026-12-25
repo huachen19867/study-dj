@@ -34,13 +34,18 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.replaceChildren(icon(el.
 const likes = new Set(read('likes',[]));
 const recent = read('recent',[]);
 const songs = read('songs',[]);
+const studyStations=['peacefulpiano','groovesalad','deepspaceone','rainsongs',
+  'lofi','classical','chillsynth','ambient'].map(byId);
+const rotationMs=18*60*1000;
+let studyMode=read('studyMode',false);
 let current = byId(read('station','jpop')) || stations[0];
-let volume = read('volume',45), muted = false, tab = 'all', mode = read('mode','manual');
+let volume = read('volume',45), muted = false, tab = studyMode?'study':'all', mode = read('mode','manual');
 let state = '待播放', song = '', audio = null, stopMeta, watchdog, started = 0, lastEntry;
 let stopAt = 0, slot = null, closeSource;
 let category=read('category','');
 if(!stations.some(s=>s.category===category)) category='';
 function queue() {
+  if(studyMode) return studyStations;
   return category ? stations.filter(s=>s.category===category) : stations;
 }
 let shuffled=[], position=-1;
@@ -82,7 +87,7 @@ function dayStation() {
   const hour = new Date().getHours();
   const i=schedule.findLastIndex(([h])=>h<=hour);
   const items=queue();
-  return category ? items[i%items.length] : byId(schedule[i][1]);
+  return category || studyMode ? items[i%items.length] : byId(schedule[i][1]);
 }
 function element(tag,cl,text) {
   const el = document.createElement(tag);
@@ -92,6 +97,10 @@ function element(tag,cl,text) {
 }
 function art(s) {
   const el = element('span','art');
+  if(s.tile>=20 && s.tile<=23) {
+    el.style.background='url("assets/study.png") '+(s.tile%2*100)+'% '+(s.tile>21?100:0)+'% / 200% 200%';
+    return el;
+  }
   if(s.tile>=16) {
     el.style.background='url("assets/'+s.id+'.svg") center / cover';
     return el;
@@ -156,11 +165,10 @@ function historyRows(items) {
 function drawList() {
   const list=$('list'); list.replaceChildren();
   document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-current',el.dataset.tab===tab));
-  $('categoryTab').setAttribute('aria-current',tab==='all');
+  $('categoryTab').hidden=tab!=='all';
   $('categoryLabel').textContent=category || '全部电台';
   $('category').value=category;
-  if(tab!=='all') $('category').selectedIndex=-1;
-  if(tab==='all') stationGrid(queue());
+  if(tab==='all' || tab==='study') stationGrid(queue());
   if(tab==='recent') historyRows(recent);
   if(tab==='likes') {
     if (likes.size) stationGrid(stations.filter(s=>likes.has(s.id)));
@@ -169,12 +177,21 @@ function drawList() {
   if (!list.children.length) list.append(element('p','empty',tab==='likes'?'点爱心收藏电台，点星标留住喜欢的歌。':'开始收听后，这里会记下时间和曲目。'));
 }
 function searchUrl(title) { return 'https://www.bing.com/search?q='+encodeURIComponent(title+' 音乐'); }
+function updateCountdown() {
+  const show=started && (mode==='shuffle'||mode==='rotate');
+  $('countdown').hidden=!show;
+  if(!show) return;
+  const seconds=Math.max(0,Math.ceil((rotationMs-Date.now()+started)/1000));
+  $('countdown').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' 后换台';
+}
 function draw() {
+  updateCountdown();
+  window.radioScene.setPlaying(state==='直播中',studyMode);
   $('genre').textContent=current.genre;
   $('state').textContent=state;
   $('name').textContent=current.name;
   $('name').classList.toggle('long',current.name.length>16);
-  $('track').textContent=song || (state==='连接失败' ? '打开电台官网' : audio && !current.hls ? '查看电台曲目' : '前往电台官网');
+  $('track').textContent=song || (state==='连接失败' ? '打开电台官网' : audio && !current.hls && !current.noTitles ? '查看电台曲目' : '前往电台官网');
   $('track').title=song ? '搜索 '+song : current.site;
   $('track').href=song ? searchUrl(song) : current.site;
   $('saveSong').hidden=!song;
@@ -275,7 +292,12 @@ function streamHls(a,url,onFailure) {
 }
 function play(s, remaining) {
   release();
-  if(category && category!==s.category) {
+  if(studyMode && !studyStations.includes(s)) {
+    studyMode=false; save('studyMode',false); resetShuffle();
+    if(tab==='study') tab='all';
+    slot=dayStation();
+  }
+  if(!studyMode && category && category!==s.category) {
     category=''; save('category',''); slot=dayStation(); resetShuffle();
   }
   if(shuffled[position]!==s) resetShuffle();
@@ -357,7 +379,7 @@ function play(s, remaining) {
       $('state').title=url===s.backup?'备用 MP3 直播流':new URL(url,location.href).hostname;
       if(liveAt) return;
       liveAt=Date.now();
-      if(!started) {started=liveAt; record('');}
+      if(!started) {started=liveAt; record(''); updateCountdown();}
       stopMeta=watchSong(s,title=>{
         if(!active() || !title || title===song) return;
         song=title; record(title); draw();
@@ -385,7 +407,7 @@ function setVolume() {
 }
 $('mute').onclick=()=>{ muted=!muted; if(!volume){volume=45; muted=false;} setVolume(); };
 $('level').oninput=e=>{ volume=Number(e.target.value); muted=false; save('volume',volume); setVolume(); };
-$('play').onclick=()=>audio ? stop() : play(current);
+$('play').onclick=()=>audio ? stop() : play(queue().includes(current)?current:queue()[0]);
 $('previous').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
 $('like').onclick=()=>{
@@ -393,24 +415,34 @@ $('like').onclick=()=>{
   save('likes',[...likes]); draw(); drawList();
 };
 $('saveSong').onclick=()=>{if(song)toggleSong({id:current.id,title:song,at:lastEntry?.at||Date.now()});};
-document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{tab=el.dataset.tab;drawList();});
-$('category').onchange=e=>{
-  category=e.target.value;
+function selectLibrary(nextStudy) {
+  studyMode=nextStudy;
+  save('studyMode',studyMode);
   resetShuffle();
-  save('category',category);
-  tab='all';
+  tab=studyMode?'study':'all';
   slot=dayStation();
   if(!audio && !queue().includes(current)) {
     current=mode==='day' ? slot : mode==='shuffle' ? randomOrder([...queue()])[0] : queue()[0];
     state='待播放'; song=''; $('notice').textContent='';
-    $('state').title=''; draw();
+    $('state').title='';
   }
-  drawList();
+  draw(); drawList();
+}
+document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
+  tab=el.dataset.tab;
+  if((tab==='study'||tab==='all') && (tab==='study')!==studyMode) selectLibrary(tab==='study');
+  else drawList();
+});
+$('category').onchange=e=>{
+  category=e.target.value;
+  save('category',category);
+  selectLibrary(false);
 };
 function setMode() {
   const changed=mode!==$('mode').value;
   mode=$('mode').value; save('mode',mode);
   if(changed) resetShuffle();
+  updateCountdown();
   $('modeIcon').replaceChildren(icon(mode==='shuffle'?'Shuffle':'Repeat'));
   $('modeLabel').textContent=$('mode').selectedOptions[0].text;
   if(mode==='shuffle' && changed && !audio) {
@@ -430,7 +462,8 @@ function tick() {
   }
   $('timerLabel').textContent=stopAt?Math.ceil((stopAt-Date.now())/60000)+' 分钟后关闭':'定时关闭';
   $('timer').parentElement.classList.toggle('timed',!!stopAt);
-  if((mode==='rotate' || mode==='shuffle') && started && Date.now()-started>=1080000) {
+  updateCountdown();
+  if((mode==='rotate' || mode==='shuffle') && started && Date.now()-started>=rotationMs) {
     step(1);
   }
   if(mode==='day' && dayStation()!==slot) setMode();
@@ -438,4 +471,5 @@ function tick() {
 $('timer').onchange=e=>{stopAt=+e.target.value?Date.now()+60000*e.target.value:0;tick();};
 setInterval(tick,1000);
 window.addEventListener('pagehide',()=>stop());
+window.radioScene.init(read('petals',false),enabled=>save('petals',enabled));
 setMode(); setVolume(); draw(); drawList();

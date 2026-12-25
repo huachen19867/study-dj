@@ -18,5 +18,9 @@ window.STATIONS = [
   {"id": "tianlai", "name": "天籁之音", "genre": "国风音乐", "tile": 16, "url": "https://play-radio-stream3.hndt.com/now/UzPxbRaT/chunklist.m3u8", "site": "https://www.hndt.com/", "hls": true, "category": "中"},
   {"id": "missioncontrol", "name": "Mission Control", "genre": "太空氛围乐", "tile": 17, "url": "https://ice2.somafm.com/missioncontrol-128-mp3", "soma": "missioncontrol", "site": "https://somafm.com/missioncontrol/", "category": "外"},
   {"id": "illstreet", "name": "Illinois Street Lounge", "genre": "复古休闲爵士", "tile": 18, "url": "https://ice2.somafm.com/illstreet-128-mp3", "soma": "illstreet", "site": "https://somafm.com/illstreet/", "category": "外"},
-  {"id": "citypoppers", "name": "City Poppers", "genre": "日系都市流行", "tile": 19, "url": "https://stream.zeno.fm/ricmeoweux2uv", "site": "https://zeno.fm/radio/citypoppers/", "interval": 16000, "zeno": "ricmeoweux2uv", "category": "外"}
+  {"id": "citypoppers", "name": "City Poppers", "genre": "日系都市流行", "tile": 19, "url": "https://stream.zeno.fm/ricmeoweux2uv", "site": "https://zeno.fm/radio/citypoppers/", "interval": 16000, "zeno": "ricmeoweux2uv", "category": "外"},
+  {"id": "peacefulpiano", "name": "Peaceful Piano", "genre": "舒缓钢琴", "tile": 20, "url": "https://peacefulpiano.stream.publicradio.org/peacefulpiano.mp3", "site": "https://www.yourclassical.org/peaceful-piano", "category": "外", "noTitles": true},
+  {"id": "groovesalad", "name": "Groove Salad", "genre": "轻电子慢拍", "tile": 21, "url": "https://ice2.somafm.com/groovesalad-128-mp3", "site": "https://somafm.com/groovesalad/", "soma": "groovesalad", "category": "外"},
+  {"id": "deepspaceone", "name": "Deep Space One", "genre": "深空电子氛围", "tile": 22, "url": "https://ice2.somafm.com/deepspaceone-128-mp3", "site": "https://somafm.com/deepspaceone/", "soma": "deepspaceone", "category": "外"},
+  {"id": "rainsongs", "name": "Rain Songs", "genre": "雨天轻音乐", "tile": 23, "url": "https://stream.zeno.fm/689zc32y4x8uv", "site": "https://zeno.fm/radio/rain-songs/", "zeno": "689zc32y4x8uv", "interval": 16000, "category": "外"}
 ];

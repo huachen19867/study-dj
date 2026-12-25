@@ -17,7 +17,8 @@ FILES = {
     "index.html", "radio.css", "radio.js", "metadata.js", "stations.js",
     "assets/icons.js", "assets/flower.svg", "assets/stations.png", "assets/sunset.png",
     "assets/hls.light.min.js", "assets/tianlai.svg", "assets/missioncontrol.svg",
-    "assets/illstreet.svg", "assets/citypoppers.svg"
+    "assets/illstreet.svg", "assets/citypoppers.svg", "scene.css", "scene.js",
+    "assets/long-hair.png", "assets/coast.png", "assets/study.png"
 }
 stations = json.loads((ROOT / "stations.js").read_text("utf-8").split("=", 1)[1].strip().rstrip(";"))
 STREAMS = {s["id"]: s for s in stations if s.get("interval")}

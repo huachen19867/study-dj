@@ -1,7 +1,7 @@
 'use strict';
 // The player keeps audio independent of title lookup. A failed lookup never stops a stream.
 function watchSong(station, emit, relayed) {
-  if(station.hls) return; // No track listing in this station's playlist.
+  if(station.hls || station.noTitles) return;
   if(station.zeno && !relayed && window.EventSource) {
     const feed=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/'+station.zeno);
     feed.onmessage=event=>{
